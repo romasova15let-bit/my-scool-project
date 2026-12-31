@@ -120,8 +120,7 @@ h3 {
 .cards {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
-  padding: 20px;
+  gap: 20px;
 }
 
 .card {
@@ -139,7 +138,7 @@ h3 {
   width: 100%;
   height: 160px;         /* Фиксированная высота картинки — это убирает «кривизну» */
   object-fit: cover;     /* Картинка не сплющится и не растянется */
-  margin-bottom: 12px;
+  display: block;
 }
 
 .icon {
@@ -193,10 +192,10 @@ footer strong {
   cursor: pointer;
 }
 
-@media(max-width: 600px) {
-  nav a {
-    display: inline-block;
-    margin: 4px;
+@media(max-width: 700px) {
+  .cards {
+    grid-template-columns: 1fr;
+    }
   }
   section {
     padding: 20px;
@@ -326,9 +325,6 @@ class="card-image">
   src="https://images.unsplash.com/photo-1518770660439-46371937935a?auto=format&fit=crop&w=700&q=80"
   alt="Вредоносные программы"
   class="card-image">
-<div class="card">
-  <img src="malware.jpg" alt="Вредоносные программы" class="card-image">
-  <div class="icon">🦠</div>
   <h3>Вредоносные программы</h3>
   <p>Программное обеспечение, созданное для нарушения работы устройств, повреждения файлов или получения доступа к информации без разрешения владельца.</p>
 </div>
