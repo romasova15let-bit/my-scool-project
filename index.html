@@ -1,52 +1,337 @@
- selected = false;
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Киберпреступность — школьный проект</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  scroll-behavior: smooth;
 }
 
-function answer(index) {
-  if (selected) return;
-
-  selected = true;
-  const q = questions[current];
-  const buttons = document.querySelectorAll(".quiz button");
-
-  if (index === q.correct) {
-    score++;
-    document.getElementById("result").textContent =
-      "Правильно! Отличная работа.";
-  } else {
-    document.getElementById("result").textContent =
-      "Не совсем. Правильный ответ: " + q.a[q.correct];
-  }
-
-  for (let i = 0; i < 3; i++) {
-    buttons[i].disabled = true;
-  }
+body {
+  margin: 0;
+  background: #f8f5ed;
+  color: #39352d;
+  font-family: Georgia, serif;
+  line-height: 1.7;
 }
 
-function nextQuestion() {
-  if (!selected) {
-    document.getElementById("result").textContent =
-      "Сначала выбери ответ.";
-    return;
-  }
-
-  current++;
-
-  if (current >= questions.length) {
-    document.getElementById("question").textContent =
-      "Тест завершён!";
-    document.getElementById("result").textContent =
-      "Твой результат: " + score + " из " + questions.length +
-      ". Спасибо за участие!";
-    document.querySelectorAll(".quiz button").forEach(
-      b => b.style.display = "none"
-    );
-    return;
-  }
-
-  renderQuestion();
+header {
+  background: #292820;
+  color: #f1dfb6;
+  text-align: center;
+  padding: 25px 15px;
+  border-bottom: 4px solid #c5a45e;
 }
 
-</script>
+header p {
+  letter-spacing: 3px;
+  font-size: 13px;
+}
+
+header h1 {
+  font-size: 27px;
+  color: #e8cb8c;
+}
+
+nav {
+  background: #eee5d3;
+  text-align: center;
+  padding: 15px 8px;
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  border-bottom: 1px solid #c5a45e;
+}
+
+nav a {
+  color: #51432b;
+  text-decoration: none;
+  margin: 8px 12px;
+  font-size: 14px;
+}
+
+nav a:hover {
+  color: #a47b32;
+}
+
+.hero {
+  min-height: 440px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 40px 20px;
+  background:
+    linear-gradient(#171713a8, #171713b5),
+    url("https://images.unsplash.com/photo-1510511459019-5dda7724fd87?auto=format&fit=crop&w=1600&q=85")
+    center/cover;
+  color: white;
+}
+
+.hero-content {
+  max-width: 750px;
+  border: 1px solid #d5b66e;
+  padding: 35px;
+  outline: 1px solid #d5b66e;
+  outline-offset: 8px;
+}
+
+.hero h2 {
+  font-size: clamp(35px, 6vw, 65px);
+  line-height: 1.15;
+  margin: 15px 0;
+  color: white;
+  border: none;
+}
+
+.hero p {
+  font-size: 18px;
+}
+
+main {
+  max-width: 1050px;
+  margin: auto;
+  padding: 25px 20px;
+}
+
+section {
+  margin: 40px 0;
+  padding: 30px;
+  background: #fffdf8;
+  border: 1px solid #d8c69e;
+  box-shadow: 0 5px 18px #57472b10;
+}
+
+h2 {
+  color: #80632e;
+  border-bottom: 1px solid #d6bd83;
+  padding-bottom: 12px;
+  font-size: 27px;
+}
+
+h3 {
+  color: #70552a;
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+}
+
+.card {
+  padding: 20px;
+  background: #f5f0e5;
+  border: 1px solid #d6bd83;
+}
+
+.icon {
+  font-size: 30px;
+}
+
+.tip {
+  background: #eee5d3;
+  padding: 18px;
+  border-left: 4px solid #b18b46;
+  margin: 15px 0;
+}
+
+footer {
+  background: #292820;
+  color: #eee5d3;
+  text-align: center;
+  padding: 30px 15px;
+  border-top: 4px solid #c5a45e;
+}
+
+footer strong {
+  color: #e7c77f;
+}
+
+.top-button {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #80632e;
+  color: white;
+  border: 1px solid #e7c77f;
+  border-radius: 50%;
+  width: 48px;
+  height: 48px;
+  font-size: 22px;
+  cursor: pointer;
+}
+
+@media(max-width: 600px) {
+  nav a {
+    display: inline-block;
+    margin: 4px;
+  }
+  section {
+    padding: 20px;
+  }
+}
+</style>
+ .card-image {
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  border: 2px solid #c5a45e;
+  margin-bottom: 12px;
+}
+</head>
+
+<body>
+
+<header>
+  <p>МОЙ ШКОЛЬНЫЙ ПРОЕКТ</p>
+  <h1>ЦИФРОВАЯ БЕЗОПАСНОСТЬ</h1>
+  <p>ЗНАНИЯ • БЕЗОПАСНОСТЬ • БУДУЩЕЕ</p>
+</header>
+
+<nav>
+  <a href="#about">О теме</a>
+  <a href="#types">Виды</a>
+  <a href="#risks">Опасности</a>
+  <a href="#safety">Защита</a>
+  <a href="#sources">Источники</a>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <p>МИР ЦИФРОВЫХ ТЕХНОЛОГИЙ</p>
+    <h2>Киберпреступность</h2>
+    <p>Как распознать цифровые угрозы и защитить себя в интернете?</p>
+  </div>
+</div>
+
+<main>
+
+<section id="about">
+  <h2>01. Что такое киберпреступность?</h2>
+  <p>
+    Киберпреступность — это незаконная деятельность,
+    которая осуществляется с использованием компьютеров,
+    интернета и цифровых технологий.
+  </p>
+  <p>
+    Она может быть направлена на кражу личной информации,
+    финансовое мошенничество, нарушение работы сайтов
+    и получение незаконного доступа к данным.
+  </p>
+</section>
+
+<section id="types">
+  <h2>02. Основные виды киберпреступности</h2>
+  <div class="cards">
+
+    <div class="card">
+      <div class="icon">🎣</div>
+      <h3>Фишинг</h3>
+      <p>Поддельные сообщения и сайты, которые пытаются обманом получить личные данные.</p>
+    </div>
+
+    <div class="card">
+     <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=700&q=80"
+alt="Цифровая безопасность"
+class="card-image">
+      <div class="icon">🦠</div>
+      <h3>Вредоносные программы</h3>
+     https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=700&q=80
+      <p>Программы, способные нарушать работу устройства или причинять вред данным.</p>
+    </div>
+    <div class="card">
+      <div class="icon">🔐</div>
+      <h3>Кража данных</h3>
+     https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&w=700&q=80
+      <p>Незаконное получение паролей, личной информации и доступа к аккаунтам.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💳</div>
+      <h3>Интернет-мошенничество</h3>
+      <p>Обман пользователей с целью получения денег или конфиденциальной информации.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">💻</div>
+      <h3>Взлом аккаунтов</h3>
+     https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80
+      <p>Получение доступа к чужим учётным записям без разрешения владельца.</p>
+    </div>
+
+    <div class="card">
+      <div class="icon">📁</div>
+      <h3>Вымогательство</h3>
+      <p>Попытки получить деньги под угрозой раскрытия или блокировки информации.</p>
+    </div>
+
+  </div>
+</section>
+
+<section id="risks">
+  <h2>03. Последствия киберпреступности</h2>
+  <ul>
+    <li>Потеря личных данных и доступа к аккаунтам.</li>
+    <li>Финансовый ущерб.</li>
+    <li>Нарушение конфиденциальности.</li>
+    <li>Потеря важных файлов.</li>
+    <li>Нарушение работы организаций и сервисов.</li>
+  </ul>
+</section>
+
+<section id="safety">
+  <h2>04. Как защитить себя в интернете?</h2>
+  <div class="tip">🔑 Используй сложные и уникальные пароли.</div>
+  <div class="tip">🛡️ Включай двухфакторную аутентификацию.</div>
+  <div class="tip">🔗 Не переходи по подозрительным ссылкам.</div>
+  <div class="tip">📲 Не сообщай посторонним свои пароли и коды.</div>
+  <div class="tip">🔄 Регулярно обновляй программы и устройства.</div>
+  <div class="tip">👨‍👩‍👧 Если столкнулся с угрозой, обратись за помощью к взрослому.</div>
+</section>
+
+<section>
+  <h2>05. Интересный факт</h2>
+  <p>
+    Кибербезопасность — это не только работа специальных
+    организаций. Каждый пользователь интернета может
+    внести вклад в защиту цифрового пространства,
+    соблюдая простые правила безопасности.
+  </p>
+</section>
+
+<section id="sources">
+  <h2>06. Полезные источники</h2>
+  <ul>
+    <li><a href="https://www.europol.europa.eu/" target="_blank">Европол</a> — информация о киберпреступности.</li>
+    <li><a href="https://www.cisa.gov/" target="_blank">Агентство CISA</a> — рекомендации по кибербезопасности.</li>
+    <li><a href="https://commission.europa.eu/" target="_blank">Европейская комиссия</a> — цифровая безопасность.</li>
+  </ul>
+</section>
+
+<section>
+  <h2>Заключение</h2>
+  <p>
+    Киберпреступность является серьёзной проблемой
+    современного общества. Чем больше мы знаем о цифровых
+    угрозах, тем лучше можем защитить себя и окружающих.
+  </p>
+  <p><strong>Помни: твоя безопасность в интернете начинается с тебя!</strong></p>
+</section>
+
+</main>
+
+<footer>
+  <p><strong>ШКОЛЬНЫЙ ПРОЕКТ</strong></p>
+  <p>Тема: «Киберпреступность»</p>
+  <p>2026 год</p>
+</footer>
+
+<button class="top-button" onclick="window.scrollTo({top:0, behavior:'smooth'})">↑</button>
 
 </body>
 </html>
